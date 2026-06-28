@@ -1,0 +1,26 @@
+{
+  "name": "tugas-api-monolith-cuaca",
+  "version": "1.0.0",
+  "description": "Aplikasi monolith sederhana yang mengimplementasikan Public API Open-Meteo untuk menampilkan cuaca berdasarkan nama kota.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "monolith",
+    "public-api",
+    "open-meteo",
+    "express",
+    "weather"
+  ],
+  "author": "Nama Mahasiswa",
+  "license": "MIT",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

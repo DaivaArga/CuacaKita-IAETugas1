@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CuacaKita - Public API Monolith</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="badge">Tugas Implementasi Public API</p>
+        <h1>CuacaKita</h1>
+        <p class="subtitle">
+          Aplikasi monolith sederhana untuk mengecek cuaca kota menggunakan Public API dari Open-Meteo.
+        </p>
+      </div>
+    </section>
+
+    <section class="card search-card">
+      <h2>Cari Cuaca Kota</h2>
+      <form action="/weather" method="POST" class="search-form">
+        <input
+          type="text"
+          name="city"
+          placeholder="Contoh: Surabaya, Bandung, Jakarta"
+          value="<%= keyword %>"
+          autocomplete="off"
+        >
+        <button type="submit">Cari Cuaca</button>
+      </form>
+
+      <p class="api-info">
+        Endpoint JSON lokal: <code>/api/weather?city=Surabaya</code>
+      </p>
+    </section>
+
+    <% if (error) { %>
+      <section class="alert">
+        <strong>Terjadi kesalahan:</strong> <%= error %>
+      </section>
+    <% } %>
+
+    <% if (weather) { %>
+      <section class="card result-card">
+        <div class="result-header">
+          <div>
+            <p class="label">Lokasi</p>
+            <h2><%= weather.city %>, <%= weather.country %></h2>
+          </div>
+          <div class="temperature">
+            <%= weather.current.temperature %>°C
+          </div>
+        </div>
+
+        <div class="weather-summary">
+          <div>
+            <span>Kondisi</span>
+            <strong><%= weather.current.weatherLabel %></strong>
+          </div>
+          <div>
+            <span>Kelembapan</span>
+            <strong><%= weather.current.humidity %>%</strong>
+          </div>
+          <div>
+            <span>Kecepatan Angin</span>
+            <strong><%= weather.current.windSpeed %> km/jam</strong>
+          </div>
+          <div>
+            <span>Koordinat</span>
+            <strong><%= weather.latitude %>, <%= weather.longitude %></strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card forecast-card">
+        <h2>Prakiraan 5 Hari</h2>
+        <div class="forecast-grid">
+          <% weather.forecast.forEach(day => { %>
+            <div class="forecast-item">
+              <span><%= day.date %></span>
+              <strong><%= day.minTemp %>°C - <%= day.maxTemp %>°C</strong>
+              <p>Peluang hujan: <%= day.rainProbability %>%</p>
+            </div>
+          <% }) %>
+        </div>
+      </section>
+    <% } %>
+
+    <section class="card description-card">
+      <h2>Penjelasan Singkat</h2>
+      <p>
+        Aplikasi ini memakai arsitektur monolith karena semua proses berada dalam satu proyek yang sama.
+        Routing, tampilan halaman, validasi input, pemanggilan API, dan pengolahan data cuaca dijalankan dari satu aplikasi Express.js.
+      </p>
+      <p>
+        Public API yang digunakan adalah Open-Meteo. Aplikasi mengambil koordinat berdasarkan nama kota, lalu memakai koordinat tersebut untuk mengambil data cuaca saat ini dan prakiraan beberapa hari ke depan.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
